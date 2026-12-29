@@ -1,8 +1,9 @@
+import 'dart:async';
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import '../native_shell/bgm_arbiter.dart';
 
 /// Procedural PCM WAV synthesizer + low-latency SFX & cozy forest BGM player.
 /// Works 100% offline with zero external audio assets and degrades safely in tests.
@@ -16,6 +17,7 @@ class AudioService {
 
   bool _initialized = false;
   bool _bgmPlaying = false;
+  bool _musicListenerAttached = false;
   final Map<String, Uint8List> _sfxBank = {};
   Uint8List? _bgmBytes;
   final List<AudioPlayer> _pool = [];
@@ -42,6 +44,35 @@ class AudioService {
       _pool.clear();
       _bgmPlayer = null;
     }
+    _attachMusicService();
+  }
+
+  void _attachMusicService() {
+    if (!_musicListenerAttached) {
+      BgmArbiter.shared.activeState.addListener(_onMusicShouldPlayChanged);
+      _musicListenerAttached = true;
+    }
+    _syncBgmWithMusicService(BgmArbiter.shared.activeState.value);
+  }
+
+  void _onMusicShouldPlayChanged() {
+    _syncBgmWithMusicService(BgmArbiter.shared.activeState.value);
+  }
+
+  void _syncBgmWithMusicService(bool shouldPlay) {
+    if (shouldPlay && musicEnabled) {
+      unawaited(startBgm());
+    } else {
+      unawaited(stopBgm());
+    }
+  }
+
+  Future<void> dispose() async {
+    if (_musicListenerAttached) {
+      BgmArbiter.shared.activeState.removeListener(_onMusicShouldPlayChanged);
+      _musicListenerAttached = false;
+    }
+    await stopBgm();
   }
 
   void updateSettings({
@@ -52,15 +83,16 @@ class AudioService {
     sfxEnabled = sfx;
     musicEnabled = music;
     hapticEnabled = haptic;
-    if (!musicEnabled) {
-      stopBgm();
-    } else {
-      startBgm();
-    }
+    BgmArbiter.shared.setUserPreference(musicEnabled);
+    _syncBgmWithMusicService(BgmArbiter.shared.activeState.value);
   }
 
   Future<void> startBgm() async {
-    if (!musicEnabled || _bgmPlaying || _bgmPlayer == null || _bgmBytes == null) {
+    if (!musicEnabled ||
+        !BgmArbiter.shared.activeState.value ||
+        _bgmPlaying ||
+        _bgmPlayer == null ||
+        _bgmBytes == null) {
       return;
     }
     try {

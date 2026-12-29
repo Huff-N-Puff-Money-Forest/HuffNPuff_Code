@@ -60,17 +60,14 @@ class _TitleScreenState extends State<TitleScreen>
     super.dispose();
   }
 
-  void _openPrivacy() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => LegalWebViewPage(
-          title: widget.store.tr('Privacy Policy'),
-          remoteUrl: GameConst.privacyRemoteUrl,
-          localAssetPath: GameConst.privacyLocalAsset,
-          loadingLabel: widget.store.tr('Loading…'),
-          offlineBadgeLabel: widget.store.tr('Offline Copy'),
-        ),
-      ),
+  Future<void> _openPrivacy() async {
+    await openLegalWebPage(
+      context,
+      title: widget.store.tr('Privacy Policy'),
+      remoteUrl: GameConst.privacyRemoteUrl,
+      localAssetPath: GameConst.privacyLocalAsset,
+      loadingLabel: widget.store.tr('Loading…'),
+      offlineBadgeLabel: widget.store.tr('Offline Copy'),
     );
   }
 

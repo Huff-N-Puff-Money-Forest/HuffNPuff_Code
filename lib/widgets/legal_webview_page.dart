@@ -2,8 +2,59 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import '../native_shell/bridge_gateway.dart' show isAppleMobileHost;
+import '../native_shell/native_browser.dart';
 import '../services/audio_service.dart';
 import '../theme/game_theme.dart';
+
+/// Opens a standalone HTTP(S) legal/support page.
+/// On iOS, delegates directly to the platform host WKWebView without pushing
+/// an intermediate Flutter route or injecting platform scripts, while passing
+/// the bundled [localAssetPath] HTML for offline fallback.
+/// On non-iOS platforms, preserves [LegalWebViewPage] with offline HTML fallback.
+Future<void> openLegalWebPage(
+  BuildContext context, {
+  required String title,
+  required String remoteUrl,
+  required String localAssetPath,
+  String loadingLabel = 'Loading…',
+  String offlineBadgeLabel = 'Offline Copy',
+}) async {
+  if (isAppleMobileHost) {
+    try {
+      await NativeSheetBrowser.presentModalPage(
+        targetUrl: remoteUrl,
+        allowDismiss: true,
+        title: title,
+        localAssetPath: localAssetPath,
+      );
+    } on PlatformException catch (error) {
+      if (!context.mounted) return;
+      final message = error.message?.trim();
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(
+            message != null && message.isNotEmpty
+                ? message
+                : 'Unable to open page (${error.code}).',
+          ),
+        ),
+      );
+    }
+    return;
+  }
+  await Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => LegalWebViewPage(
+        title: title,
+        remoteUrl: remoteUrl,
+        localAssetPath: localAssetPath,
+        loadingLabel: loadingLabel,
+        offlineBadgeLabel: offlineBadgeLabel,
+      ),
+    ),
+  );
+}
 
 /// Displays Privacy Policy / Support via native WKWebView (iOS).
 /// Prefers [remoteUrl] when provided & reachable; automatically falls back

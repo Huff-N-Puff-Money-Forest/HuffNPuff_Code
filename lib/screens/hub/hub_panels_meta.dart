@@ -1064,16 +1064,13 @@ class HubMetaPanels {
                   color: GameTheme.woodBorder,
                 ),
                 onTap: () {
-                  Navigator.of(ctx).push(
-                    MaterialPageRoute(
-                      builder: (_) => LegalWebViewPage(
-                        title: tr('Privacy Policy'),
-                        remoteUrl: GameConst.privacyRemoteUrl,
-                        localAssetPath: GameConst.privacyLocalAsset,
-                        loadingLabel: tr('Loading…'),
-                        offlineBadgeLabel: tr('Offline Copy'),
-                      ),
-                    ),
+                  openLegalWebPage(
+                    ctx,
+                    title: tr('Privacy Policy'),
+                    remoteUrl: GameConst.privacyRemoteUrl,
+                    localAssetPath: GameConst.privacyLocalAsset,
+                    loadingLabel: tr('Loading…'),
+                    offlineBadgeLabel: tr('Offline Copy'),
                   );
                 },
                 child: Text(
@@ -1096,16 +1093,13 @@ class HubMetaPanels {
                   color: GameTheme.woodBorder,
                 ),
                 onTap: () {
-                  Navigator.of(ctx).push(
-                    MaterialPageRoute(
-                      builder: (_) => LegalWebViewPage(
-                        title: tr('Support'),
-                        remoteUrl: GameConst.supportRemoteUrl,
-                        localAssetPath: GameConst.supportLocalAsset,
-                        loadingLabel: tr('Loading…'),
-                        offlineBadgeLabel: tr('Offline Copy'),
-                      ),
-                    ),
+                  openLegalWebPage(
+                    ctx,
+                    title: tr('Support'),
+                    remoteUrl: GameConst.supportRemoteUrl,
+                    localAssetPath: GameConst.supportLocalAsset,
+                    loadingLabel: tr('Loading…'),
+                    offlineBadgeLabel: tr('Offline Copy'),
                   );
                 },
                 child: Column(

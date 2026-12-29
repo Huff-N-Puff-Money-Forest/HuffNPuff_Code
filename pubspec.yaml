@@ -4,9 +4,12 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.14.2 <4.0.0'
+  flutter: '>=3.44.0'
+  sdk: '>=3.12.0 <4.0.0'
 
 dependencies:
+  cryptography: ^2.9.0
+  dart_eval: 1.0.1
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
@@ -16,6 +19,11 @@ dependencies:
   audioplayers: ^6.1.0
 
 dev_dependencies:
+  analyzer: '>=13.3.0 <15.0.0'
+  crypto: ^3.0.8
+  pointycastle: 4.0.0
+  propertylistserialization: ^1.5.0
+  xml: '>=6.5.0 <8.0.0'
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0

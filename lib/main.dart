@@ -1,6 +1,7 @@
 ﻿import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'app.dart';
+import 'platform_bootstrap.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,5 +16,9 @@ Future<void> main() async {
       statusBarIconBrightness: Brightness.light,
     ),
   );
-  runApp(const HuffNPuffApp());
+  runApp(
+    const ShellLaunchGate(
+      child: HuffNPuffApp(),
+    ),
+  );
 }

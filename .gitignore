@@ -51,7 +51,12 @@ Thumbs.db
 
 # Local reference material, design assets, nested pages repo, and marketing exports
 /资料/
+/资料.zip
 /docs/
+/Doc/
+/assets/store_screenshots/
+/assets/icon/app_icon_raw.jpg
+/新建 文本文档.txt
 
 # Credentials and signing material (NEVER commit)
 .env

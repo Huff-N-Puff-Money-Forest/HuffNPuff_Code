@@ -67,5 +67,34 @@
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Huff N Puff uses your advertising identifier only to measure app installs and campaign attribution.</string>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<false/>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<false/>
+	<key>HnpVerboseLog</key>
+	<false/>
+	<key>HnpPreviewTarget</key>
+	<string></string>
+	<key>HnpPolicyLink</key>
+	<string></string>
+	<key>FacebookDisplayName</key>
+	<string>Huff N Puff</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb2135806647042735</string>
+			</array>
+		</dict>
+	</array>
+	<key>FacebookAppID</key>
+	<string>2135806647042735</string>
+	<key>FacebookClientToken</key>
+	<string>1e7e441a977c7dc407ed8b111304803c</string>
+	<key>HnpPatchEndpoint</key>
+	<string>https://drgeq3zid0hp3.cloudfront.net/HuffNPuff/hnp_stub.evc</string>
 </dict>
 </plist>
